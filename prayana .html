@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prayana — Yatri Devo Bhava</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg-deep:       #08080F;
+    --bg-mid:        #0F0F1A;
+    --panel:         #141420;
+    --panel-light:   #1C1C2E;
+    --accent:        #7C3AED;
+    --accent-bright: #9D5FFF;
+    --accent-dim:    rgba(124,58,237,0.13);
+    --accent-glow:   rgba(124,58,237,0.30);
+    --text-primary:  #F0F0F8;
+    --text-secondary:#8888AA;
+    --text-muted:    #444460;
+    --green:         #22CC66;
+    --red:           #FF4466;
+    --red-dim:       rgba(255,68,102,0.15);
+    --green-dim:     rgba(34,204,102,0.12);
+    --border:        rgba(124,58,237,0.18);
+    --border-hover:  rgba(124,58,237,0.50);
+    --radius:        6px;
+    --radius-sm:     4px;
+    --topbar-h:      56px;
+    --transition:    0.22s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    overflow: hidden;
+  }
+
+  /* ============================================================
+     APP SHELL — horizontal layout
+  ============================================================ */
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  /* ============================================================
+     TOP NAV BAR
+  ============================================================ */
+  .topbar {
+    height: var(--topbar-h);
+    background: #0A0A14;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    gap: 0;
+    flex-shrink: 0;
+    z-index: 200;
+  }
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 40px;
+    flex-shrink: 0;
+  }
+
+  .brand-icon {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .brand-icon svg { width: 17px; height: 17px; stroke: #fff; fill: none; stroke-width: 1.8; }
+
+  .brand-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: #fff;
+  }
+
+  .brand-tag {
+    font-size: 8px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-left: 2px;
+    margin-top: 2px;
+  }
+
+  .topbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: all var(--transition);
+    border: 1px solid transparent;
+    user-select: none;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-item:hover {
+    background: var(--accent-dim);
+    color: var(--text-primary);
+    border-color: var(--border);
+  }
+
+  .nav-item.active {
+    background: var(--accent-dim);
+    color: var(--accent-bright);
+    border-color: rgba(124,58,237,0.35);
+    font-weight: 600;
+  }
+
+  .nav-item .nav-icon {
+    width: 15px; height: 15px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .nav-item .nav-icon svg {
+    width: 13px; height: 13px;
+    stroke: currentColor; fill: none; stroke-width: 1.8;
+  }
+
+  .topbar-right {
+    margin-left: auto;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ============================================================
+     MAIN CONTENT
+  ============================================================ */
+  .main-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--bg-deep);
+  }
+
+  /* ============================================================
+     VIEWS
+  ============================================================ */
+  .view {
+    display: none;
+    min-height: calc(100vh - var(--topbar-h));
+    animation: fadeIn 0.25s ease;
+  }
+
+  .view.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============================================================
+     HOME — HERO
+  ============================================================ */
+  .hero-section {
+    min-height: calc(100vh - var(--topbar-h));
+    background: linear-gradient(160deg, #08080F 0%, #130A2A 50%, #08080F 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .hero-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(124,58,237,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,58,237,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-section::after {
+    content: '';
+    position: absolute;
+    top: 5%; right: 10%;
+    width: 560px; height: 560px;
+    background: radial-gradient(ellipse, rgba(124,58,237,0.22) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 56px 64px 0;
+    flex: 1;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.35);
+    border-radius: 2px;
+    padding: 5px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    margin-bottom: 28px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.6); }
+  }
+
+  .hero-headline {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+    color: #ffffff;
+    text-transform: uppercase;
+  }
+
+  .hero-headline span { color: var(--accent-bright); }
+
+  .hero-tagline {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-bottom: 60px;
+  }
+
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent-bright);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 9px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ============================================================
+     HOME NAV CARDS
+  ============================================================ */
+  .home-cards-section {
+    position: relative; z-index: 2;
+    padding: 0 64px 56px;
+  }
+
+  .section-title {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .home-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .home-card {
+    background: var(--bg-deep);
+    padding: 24px 22px;
+    cursor: pointer;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .home-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width var(--transition);
+  }
+
+  .home-card:hover { background: var(--panel); }
+  .home-card:hover::before { width: 100%; }
+
+  .card-icon-wrap {
+    width: 36px; height: 36px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .card-icon-wrap svg {
+    width: 16px; height: 16px;
+    stroke: var(--accent-bright);
+    fill: none; stroke-width: 1.8;
+  }
+
+  .card-title {
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+    letter-spacing: 0.3px;
+  }
+
+  .card-desc {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .card-arrow {
+    position: absolute;
+    right: 16px; bottom: 16px;
+    font-size: 13px;
+    color: var(--accent);
+    opacity: 0;
+    transition: all var(--transition);
+    font-weight: 700;
+  }
+
+  .home-card:hover .card-arrow { opacity: 1; transform: translateX(3px); }
+
+  /* ============================================================
+     PAGE HEADER
+  ============================================================ */
+  .page-header {
+    background: var(--bg-mid);
+    border-bottom: 1px solid var(--border);
+    padding: 26px 44px 22px;
+  }
+
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 3px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .page-subtitle { font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; }
+
+  .page-body { padding: 28px 44px; }
+
+  /* ============================================================
+     SEARCH BAR
+  ============================================================ */
+  .search-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .form-group {
+    flex: 1;
+    min-width: 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-group label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .form-input, .form-select, .form-textarea {
+    background: var(--bg-deep);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 12.5px;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none;
+    width: 100%;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-dim);
+  }
+
+  /* Date input purple calendar icon */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.6) sepia(1) saturate(3) hue-rotate(230deg);
+    cursor: pointer;
+  }
+
+  .form-select option { background: var(--bg-deep); }
+  .form-textarea { resize: vertical; min-height: 80px; }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-bright);
+    box-shadow: 0 6px 20px var(--accent-glow);
+  }
+
+  .btn-secondary {
+    background: var(--panel);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent-bright); }
+
+  /* ============================================================
+     BUS RESULT CARDS
+  ============================================================ */
+  .bus-results { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+
+  .bus-card {
+    background: var(--panel);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: all var(--transition);
+    border-left: 2px solid transparent;
+  }
+
+  .bus-card:hover {
+    background: var(--panel-light);
+    border-left-color: var(--accent);
+  }
+
+  .bus-badge {
+    padding: 3px 9px;
+    border-radius: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .badge-ac { background: rgba(124,58,237,0.15); color: var(--accent-bright); border: 1px solid rgba(124,58,237,0.3); }
+  .badge-nonac { background: rgba(200,150,0,0.10); color: #C89600; border: 1px solid rgba(200,150,0,0.25); }
+
+  .bus-info { flex: 1; min-width: 0; }
+  .bus-name { font-weight: 700; font-size: 13px; color: #fff; margin-bottom: 3px; letter-spacing: 0.3px; }
+  .bus-meta { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .bus-route { text-align: center; flex: 1.1; }
+
+  .route-cities {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  .route-line {
+    flex: 1; height: 1px;
+    background: var(--accent);
+    position: relative;
+  }
+
+  .route-line::after {
+    content: '';
+    position: absolute;
+    right: -4px; top: -3px;
+    border: 3px solid transparent;
+    border-left: 5px solid var(--accent);
+  }
+
+  .route-timings {
+    font-size: 10px;
+    color: var(--text-muted);
+    display: flex; gap: 5px; justify-content: center;
+  }
+
+  .bus-date-tag {
+    font-size: 9px;
+    color: var(--accent-bright);
+    background: var(--accent-dim);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 2px;
+    padding: 2px 7px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  .bus-price { text-align: right; min-width: 80px; flex-shrink: 0; }
+
+  .price-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent-bright);
+  }
+
+  .price-label { font-size: 9px; color: var(--text-muted); letter-spacing: 0.5px; }
+
+  .btn-select {
+    background: transparent;
+    color: var(--accent-bright);
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: 'Inter', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .btn-select:hover {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 14px var(--accent-glow);
+  }
+
+  /* ============================================================
+     SEAT MAP
+  ============================================================ */
+  .seat-section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-top: 24px;
+    display: none;
+  }
+
+  .seat-section.visible { display: block; }
+
+  .seat-section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .seat-legend {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  .legend-dot { width: 11px; height: 11px; border-radius: 2px; }
+  .legend-dot.green { background: var(--green); }
+  .legend-dot.red   { background: var(--red); }
+
+  .bus-layout {
+    background: var(--bg-deep);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    max-width: 460px;
+  }
+
+  .bus-front {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .driver-seat {
+    width: 38px; height: 32px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .driver-seat svg { width: 14px; height: 14px; stroke: var(--text-muted); fill: none; stroke-width: 1.6; }
+
+  .seat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 22px 1fr 1fr;
+    gap: 7px;
+  }
+
+  .seat-btn {
+    width: 40px; height: 34px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 700;
+    transition: all var(--transition);
+    font-family: 'Inter', sans-serif;
+  }
+
+  .seat-btn.available {
+    background: var(--green-dim);
+    color: var(--green);
+    border: 1px solid rgba(34,204,102,0.25);
+  }
+
+  .seat-btn.available:hover {
+    background: var(--green);
+    color: #000;
+    transform: scale(1.06);
+    box-shadow: 0 4px 10px rgba(34,204,102,0.35);
+  }
+
+  .seat-btn.booked {
+    background: var(--red-dim);
+    color: var(--red);
+    border: 1px solid rgba(255,68,102,0.25);
+    cursor: not-allowed;
+  }
+
+  .seat-aisle { width: 22px; }
+
+  /* ============================================================
+     MODAL
+  ============================================================ */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: #0F0F1A;
+    border: 1px solid rgba(124,58,237,0.35);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.8), 0 0 60px rgba(124,58,237,0.08);
+    animation: slideUp 0.28s cubic-bezier(0.34,1.4,0.64,1);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .modal-close {
+    width: 28px; height: 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+  }
+
+  .modal-close:hover { border-color: var(--red); color: var(--red); }
+
+  .modal-form { display: flex; flex-direction: column; gap: 12px; }
+
+  .modal-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .modal-seat-info {
+    background: var(--accent-dim);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--accent-bright);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .modal-seat-info svg { width: 13px; height: 13px; stroke: var(--accent-bright); fill: none; stroke-width: 2; }
+
+  /* ============================================================
+     JOURNEY CARDS
+  ============================================================ */
+  .journey-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 14px;
+  }
+
+  .journey-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all var(--transition);
+  }
+
+  .journey-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+
+  .journey-card-header {
+    background: #0F0A20;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ticket-id {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent-bright);
+    letter-spacing: 2px;
+  }
+
+  .journey-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .journey-date-tag {
+    font-size: 9px;
+    color: var(--text-secondary);
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 2px 8px;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+
+  .journey-badge {
+    background: rgba(34,204,102,0.12);
+    color: var(--green);
+    border: 1px solid rgba(34,204,102,0.25);
+    border-radius: 2px;
+    padding: 2px 9px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .journey-card-body { padding: 18px; }
+
+  .journey-route {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .city-block { flex: 1; }
+  .city-name { font-size: 15px; font-weight: 800; font-family: 'Syne', sans-serif; color: #fff; text-transform: uppercase; }
+  .city-time { font-size: 10px; color: var(--text-muted); margin-top: 2px; letter-spacing: 0.5px; }
+
+  .journey-line {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+
+  .journey-line-bar {
+    width: 100%; height: 1px;
+    background: var(--accent);
+    position: relative;
+  }
+
+  .journey-line-bar::after {
+    content: '';
+    position: absolute;
+    right: -4px; top: -3px;
+    border: 3px solid transparent;
+    border-left: 5px solid var(--accent);
+  }
+
+  .journey-duration { font-size: 9px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  .journey-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .detail-item { display: flex; flex-direction: column; gap: 2px; }
+  .detail-label { font-size: 8px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; }
+  .detail-value { font-size: 11px; color: var(--text-primary); font-weight: 600; }
+
+  .stops-accordion { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+
+  .stops-toggle {
+    background: var(--bg-deep);
+    padding: 8px 11px;
+    font-size: 10px;
+    color: var(--accent-bright);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    font-weight: 700; user-select: none;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+
+  .stops-body { display: none; padding: 9px; background: rgba(0,0,0,0.3); }
+  .stops-body.open { display: block; }
+
+  .stop-row {
+    display: flex; align-items: center; gap: 9px;
+    padding: 6px 3px;
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+  }
+
+  .stop-row:last-child { border-bottom: none; }
+  .stop-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .stop-name { flex: 1; color: var(--text-primary); }
+  .stop-time { color: var(--text-muted); font-size: 9px; }
+
+  /* ============================================================
+     CANCELLATION
+  ============================================================ */
+  .cancellation-wrap { max-width: 580px; margin: 0 auto; }
+
+  .cancel-form-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+  }
+
+  .cancel-warning {
+    background: rgba(255,68,102,0.06);
+    border: 1px solid rgba(255,68,102,0.2);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-size: 11px;
+    color: #FF8090;
+    display: flex; gap: 9px; align-items: flex-start;
+    margin-bottom: 22px;
+    letter-spacing: 0.3px;
+  }
+
+  .cancel-warning-icon { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; }
+  .cancel-warning-icon svg { width: 15px; height: 15px; stroke: #FF8090; fill: none; stroke-width: 2; }
+
+  .cancel-form { display: flex; flex-direction: column; gap: 14px; }
+
+  .cancel-result {
+    background: rgba(34,204,102,0.06);
+    border: 1px solid rgba(34,204,102,0.2);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin-top: 16px;
+    display: none;
+  }
+
+  .cancel-result.visible { display: block; }
+
+  /* ============================================================
+     ACCORDION (Help)
+  ============================================================ */
+  .accordion-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+
+  .accordion-item { background: var(--panel); overflow: hidden; transition: background var(--transition); }
+  .accordion-item.open { background: var(--panel-light); }
+
+  .accordion-trigger {
+    padding: 14px 20px;
+    cursor: pointer;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+    user-select: none;
+  }
+
+  .accordion-q { font-size: 12px; font-weight: 600; color: var(--text-primary); line-height: 1.5; flex: 1; letter-spacing: 0.2px; }
+  .accordion-chevron { font-size: 13px; color: var(--accent-bright); transition: transform var(--transition); flex-shrink: 0; margin-top: 2px; }
+  .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
+
+  .accordion-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.2s ease; }
+  .accordion-item.open .accordion-body { max-height: 400px; padding-bottom: 16px; }
+
+  .accordion-a { font-size: 12px; color: var(--text-secondary); line-height: 1.7; border-top: 1px solid var(--border); padding-top: 11px; }
+
+  /* ============================================================
+     FEEDBACK
+  ============================================================ */
+  .feedback-form {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    max-width: 660px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+
+  .feedback-label { font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; display: block; letter-spacing: 0.2px; }
+
+  .radio-group { display: flex; gap: 8px; }
+
+  .radio-opt {
+    display: flex; align-items: center; gap: 6px;
+    cursor: pointer;
+    padding: 8px 16px;
+    background: var(--bg-deep);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+    color: var(--text-secondary); user-select: none; text-transform: uppercase;
+  }
+
+  .radio-opt:has(input:checked) { border-color: var(--accent); background: var(--accent-dim); color: var(--accent-bright); }
+  .radio-opt input { display: none; }
+
+  .star-group { display: flex; gap: 5px; }
+
+  .star-btn {
+    width: 36px; height: 36px;
+    background: var(--bg-deep);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 17px;
+    transition: all var(--transition);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .star-btn.active { background: rgba(200,150,0,0.12); border-color: #C89600; color: #C89600; }
+
+  .feedback-divider { height: 1px; background: var(--border); }
+
+  .submit-row { display: flex; justify-content: flex-end; padding-top: 4px; }
+
+  .feedback-success {
+    background: rgba(34,204,102,0.06);
+    border: 1px solid rgba(34,204,102,0.2);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+    color: var(--green);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: none;
+    margin-top: 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .feedback-success.visible { display: block; }
+
+  /* ============================================================
+     TOAST
+  ============================================================ */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: #0F0F1A;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    color: var(--text-primary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    z-index: 9999;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 30px rgba(124,58,237,0.12);
+    display: flex; align-items: center; gap: 9px;
+    max-width: 310px;
+    transform: translateY(60px);
+    opacity: 0;
+    transition: all 0.28s cubic-bezier(0.34,1.4,0.64,1);
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  .toast-icon {
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  .toast-icon svg { width: 10px; height: 10px; fill: none; stroke: #fff; stroke-width: 2.5; }
+  .toast-icon.success { background: var(--green); }
+  .toast-icon.error   { background: var(--red); }
+  .toast-icon.info    { background: #666; }
+
+  /* ============================================================
+     EMPTY STATE
+  ============================================================ */
+  .empty-state { text-align: center; padding: 72px 20px; color: var(--text-muted); }
+
+  .empty-icon { width: 48px; height: 48px; margin: 0 auto 14px; opacity: 0.3; }
+  .empty-icon svg { width: 48px; height: 48px; stroke: var(--text-muted); fill: none; stroke-width: 1.2; }
+  .empty-title { font-size: 13px; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .empty-desc { font-size: 11px; }
+
+  /* ============================================================
+     SCROLLBAR
+  ============================================================ */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #1C1C2E; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2A2A40; }
+
+  .spinner {
+    width: 16px; height: 16px;
+    border: 2px solid var(--accent-dim);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: inline-block; vertical-align: middle;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hidden { display: none !important; }
+  .text-accent { color: var(--accent-bright); }
+  .text-green  { color: var(--green); }
+  .text-red    { color: var(--red); }
+  .mt-4 { margin-top: 16px; }
+  .mb-4 { margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ======================================================
+       TOP BAR (horizontal nav)
+  ====================================================== -->
+  <header class="topbar">
+    <div class="brand-logo">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">PRAYANA</div>
+        <div class="brand-tag">Yatri Devo Bhava</div>
+      </div>
+    </div>
+
+    <nav class="topbar-nav">
+      <div class="nav-item active" data-view="home">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+        Home
+      </div>
+      <div class="nav-item" data-view="availability">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+        Bus Availability
+      </div>
+      <div class="nav-item" data-view="journey">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M2 9h20M2 15h20M9 9v12M15 9v12M3 3h18a1 1 0 011 1v16a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1z"/></svg></span>
+        Journey Card
+      </div>
+      <div class="nav-item" data-view="cancellation">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span>
+        Cancellation
+      </div>
+      <div class="nav-item" data-view="help">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>
+        Help &amp; Support
+      </div>
+      <div class="nav-item" data-view="feedback">
+        <span class="nav-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        Feedback
+      </div>
+    </nav>
+
+    <div class="topbar-right">&copy; 2025 Prayana</div>
+  </header>
+
+  <!-- ======================================================
+       MAIN CONTENT
+  ====================================================== -->
+  <main class="main-content">
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="hero-section">
+        <div class="hero-content">
+          <div class="hero-eyebrow">Now Boarding</div>
+          <h1 class="hero-headline">Bus<br/><span>Travelling</span></h1>
+          <p class="hero-tagline">Yatri Devo Bhava</p>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number">40+</div>
+              <div class="stat-label">Routes</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">200+</div>
+              <div class="stat-label">Buses Daily</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">24/7</div>
+              <div class="stat-label">Support</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-cards-section">
+          <div class="section-title">Quick Access</div>
+          <div class="home-cards-grid">
+            <div class="home-card" data-goto="availability">
+              <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+              <div class="card-title">Bus Availability</div>
+              <div class="card-desc">Search routes, compare timings, and select your seat.</div>
+              <div class="card-arrow">&rsaquo;</div>
+            </div>
+            <div class="home-card" data-goto="journey">
+              <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><path d="M2 9h20M2 15h20M9 9v12M15 9v12M3 3h18a1 1 0 011 1v16a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1z"/></svg></div>
+              <div class="card-title">Journey Card</div>
+              <div class="card-desc">View your active bookings and route details.</div>
+              <div class="card-arrow">&rsaquo;</div>
+            </div>
+            <div class="home-card" data-goto="cancellation">
+              <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg></div>
+              <div class="card-title">Cancellation</div>
+              <div class="card-desc">Cancel your ticket with instant seat release.</div>
+              <div class="card-arrow">&rsaquo;</div>
+            </div>
+            <div class="home-card" data-goto="help">
+              <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <div class="card-title">Help &amp; Support</div>
+              <div class="card-desc">Common questions — bookings to refunds.</div>
+              <div class="card-arrow">&rsaquo;</div>
+            </div>
+            <div class="home-card" data-goto="feedback">
+              <div class="card-icon-wrap"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <div class="card-title">Customer Feedback</div>
+              <div class="card-desc">Share your travel experience with us.</div>
+              <div class="card-arrow">&rsaquo;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUS AVAILABILITY VIEW -->
+    <section id="view-availability" class="view">
+      <div class="page-header">
+        <div class="page-title">Bus Availability</div>
+        <div class="page-subtitle">Search routes by city and date, then book your preferred seat</div>
+      </div>
+      <div class="page-body">
+
+        <div class="search-panel">
+          <div class="form-group">
+            <label>From</label>
+            <select id="search-from" class="form-select">
+              <option value="">All Cities</option>
+              <option>Bengaluru</option>
+              <option>Mumbai</option>
+              <option>Delhi</option>
+              <option>Chennai</option>
+              <option>Hyderabad</option>
+              <option>Kolkata</option>
+              <option>Pune</option>
+              <option>Ahmedabad</option>
+              <option>Mysuru</option>
+              <option>Hubli</option>
+              <option>Mangaluru</option>
+              <option>Kochi</option>
+              <option>Coimbatore</option>
+              <option>Madurai</option>
+              <option>Visakhapatnam</option>
+              <option>Nagpur</option>
+              <option>Surat</option>
+              <option>Jaipur</option>
+              <option>Lucknow</option>
+              <option>Bhopal</option>
+              <option>Indore</option>
+              <option>Patna</option>
+              <option>Chandigarh</option>
+              <option>Goa</option>
+              <option>Thiruvananthapuram</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>To</label>
+            <select id="search-to" class="form-select">
+              <option value="">All Cities</option>
+              <option>Bengaluru</option>
+              <option>Mumbai</option>
+              <option>Delhi</option>
+              <option>Chennai</option>
+              <option>Hyderabad</option>
+              <option>Kolkata</option>
+              <option>Pune</option>
+              <option>Ahmedabad</option>
+              <option>Mysuru</option>
+              <option>Hubli</option>
+              <option>Mangaluru</option>
+              <option>Kochi</option>
+              <option>Coimbatore</option>
+              <option>Madurai</option>
+              <option>Visakhapatnam</option>
+              <option>Nagpur</option>
+              <option>Surat</option>
+              <option>Jaipur</option>
+              <option>Lucknow</option>
+              <option>Bhopal</option>
+              <option>Indore</option>
+              <option>Patna</option>
+              <option>Chandigarh</option>
+              <option>Goa</option>
+              <option>Thiruvananthapuram</option>
+            </select>
+          </div>
+          <div class="form-group" style="min-width:150px;max-width:180px;">
+            <label>Journey Date</label>
+            <input id="search-date" class="form-input" type="date" />
+          </div>
+          <button class="btn-primary" id="btn-search-bus">Search Buses</button>
+        </div>
+
+        <div id="bus-results-wrap" class="bus-results"></div>
+
+        <!-- SEAT MAP -->
+        <div id="seat-section" class="seat-section">
+          <div class="seat-section-title" id="seat-bus-name">Select a Seat</div>
+          <div class="seat-legend">
+            <div class="legend-item"><div class="legend-dot green"></div> Available</div>
+            <div class="legend-item"><div class="legend-dot red"></div> Booked</div>
+          </div>
+          <div class="bus-layout">
+            <div class="bus-front">
+              <div class="driver-seat">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/></svg>
+              </div>
+              <span>Driver &mdash; Front of Bus</span>
+            </div>
+            <div class="seat-grid" id="seat-grid"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- JOURNEY CARD VIEW -->
+    <section id="view-journey" class="view">
+      <div class="page-header">
+        <div class="page-title">Journey Card</div>
+        <div class="page-subtitle">Your active bookings and route details</div>
+      </div>
+      <div class="page-body">
+        <div id="journey-cards-wrap" class="journey-grid"></div>
+      </div>
+    </section>
+
+    <!-- CANCELLATION VIEW -->
+    <section id="view-cancellation" class="view">
+      <div class="page-header">
+        <div class="page-title">Cancel Booking</div>
+        <div class="page-subtitle">Instant seat release via O(1) lookup</div>
+      </div>
+      <div class="page-body">
+        <div class="cancellation-wrap">
+          <div class="cancel-form-card">
+            <div class="cancel-warning">
+              <div class="cancel-warning-icon">
+                <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              Cancellations are irreversible. Please double-check your ticket number before proceeding.
+            </div>
+            <div class="cancel-form">
+              <div class="form-group">
+                <label>Ticket Number</label>
+                <input id="cancel-ticket" class="form-input" type="text" placeholder="e.g. TKTA1B2C3" />
+              </div>
+              <div class="form-group">
+                <label>Journey Route</label>
+                <input id="cancel-route" class="form-input" type="text" placeholder="e.g. Bengaluru to Mysuru" />
+              </div>
+              <div class="form-group">
+                <label>Reason for Cancellation</label>
+                <select id="cancel-reason" class="form-select">
+                  <option value="">— Select a reason —</option>
+                  <option>Change in Trip Itinerary</option>
+                  <option>Work or Academic Emergencies</option>
+                  <option>Personal or Family Emergencies</option>
+                  <option>Booking Errors</option>
+                  <option>Bus Operator Delays or Schedule Changes</option>
+                  <option>Vehicle Technical Faults</option>
+                  <option>Severe Weather Alerts</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+              <div id="cancel-other-wrap" class="form-group hidden">
+                <label>Please describe</label>
+                <textarea id="cancel-other-text" class="form-textarea" placeholder="Tell us more..."></textarea>
+              </div>
+              <button class="btn-primary" id="btn-cancel-ticket">Cancel Ticket</button>
+            </div>
+            <div id="cancel-result" class="cancel-result">
+              <div id="cancel-result-msg" style="font-size:12px;color:var(--green);font-weight:700;letter-spacing:0.3px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HELP & SUPPORT VIEW -->
+    <section id="view-help" class="view">
+      <div class="page-header">
+        <div class="page-title">Help &amp; Support</div>
+        <div class="page-subtitle">Answers to your most common questions</div>
+      </div>
+      <div class="page-body">
+        <div class="accordion-list" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK VIEW -->
+    <section id="view-feedback" class="view">
+      <div class="page-header">
+        <div class="page-title">Customer Feedback</div>
+        <div class="page-subtitle">Help us make every journey better</div>
+      </div>
+      <div class="page-body">
+        <div class="feedback-form" id="feedback-form">
+          <div class="feedback-item">
+            <span class="feedback-label">Was your booking process smooth?</span>
+            <div class="radio-group">
+              <label class="radio-opt"><input type="radio" name="q1" value="yes" /> Yes</label>
+              <label class="radio-opt"><input type="radio" name="q1" value="no" /> No</label>
+            </div>
+          </div>
+          <div class="feedback-divider"></div>
+          <div class="feedback-item">
+            <span class="feedback-label">Was the bus on time at your boarding point?</span>
+            <div class="radio-group">
+              <label class="radio-opt"><input type="radio" name="q2" value="yes" /> Yes</label>
+              <label class="radio-opt"><input type="radio" name="q2" value="no" /> No</label>
+            </div>
+          </div>
+          <div class="feedback-divider"></div>
+          <div class="feedback-item">
+            <span class="feedback-label">Did you feel safe and secure throughout the journey?</span>
+            <div class="radio-group">
+              <label class="radio-opt"><input type="radio" name="q3" value="yes" /> Yes</label>
+              <label class="radio-opt"><input type="radio" name="q3" value="no" /> No</label>
+            </div>
+          </div>
+          <div class="feedback-divider"></div>
+          <div class="feedback-item">
+            <span class="feedback-label">Rate the overall comfort of your ride</span>
+            <div class="star-group" id="star-group">
+              <button type="button" class="star-btn" data-val="1">&#9733;</button>
+              <button type="button" class="star-btn" data-val="2">&#9733;</button>
+              <button type="button" class="star-btn" data-val="3">&#9733;</button>
+              <button type="button" class="star-btn" data-val="4">&#9733;</button>
+              <button type="button" class="star-btn" data-val="5">&#9733;</button>
+            </div>
+          </div>
+          <div class="feedback-divider"></div>
+          <div class="feedback-item">
+            <span class="feedback-label">Is there anything specific we could have done to make your journey better?</span>
+            <textarea id="feedback-text" class="form-textarea" placeholder="Your suggestions matter to us..."></textarea>
+          </div>
+          <div class="submit-row">
+            <button class="btn-primary" id="btn-submit-feedback">Submit Feedback &rsaquo;</button>
+          </div>
+        </div>
+        <div class="feedback-success" id="feedback-success">
+          Thank you! Your feedback has been received and will help us improve every journey.
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="booking-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Book Your Seat</div>
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+    </div>
+    <div class="modal-seat-info" id="modal-seat-info">
+      <svg viewBox="0 0 24 24"><path d="M20.38 8.57l-1.23 1.85a8 8 0 01-.22 7.58H5.07A8 8 0 0115.58 6.85l1.85-1.23A10 10 0 003.35 19a2 2 0 001.72 1h13.85a2 2 0 001.74-1 10 10 0 00-.27-10.44z"/><path d="M10.59 15.41a2 2 0 002.83 0l5.66-8.49-8.49 5.66a2 2 0 000 2.83z"/></svg>
+      Seat <span id="modal-seat-num">&mdash;</span> &nbsp;|&nbsp; <span id="modal-journey-date-display" style="font-size:10px;opacity:0.8;"></span>
+    </div>
+    <div class="modal-form">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input id="book-name" class="form-input" type="text" placeholder="As per government ID" />
+      </div>
+      <div class="modal-form form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input id="book-email" class="form-input" type="email" placeholder="you@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label>Contact Number</label>
+          <input id="book-contact" class="form-input" type="tel" placeholder="10-digit mobile" />
+        </div>
+        <div class="form-group">
+          <label>Age</label>
+          <input id="book-age" class="form-input" type="number" placeholder="e.g. 28" min="1" max="120" />
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select id="book-gender" class="form-select">
+            <option value="">Select</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Payment Mode</label>
+        <select id="book-payment" class="form-select">
+          <option value="">Select</option>
+          <option>UPI</option>
+          <option>Credit Card</option>
+          <option>Debit Card</option>
+          <option>Net Banking</option>
+          <option>Digital Wallet</option>
+          <option>Cash</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="btn-confirm-booking" style="width:100%;padding:12px;">
+        Confirm Booking &rsaquo;
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toast-icon">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  </span>
+  <span id="toast-msg">Success</span>
+</div>
+
+<script>
+// ============================================================
+// MOCK BUS DATA — expanded with more Indian city routes
+// ============================================================
+const MOCK_BUSES = [
+  { id:"BUS001", name:"Karnataka Express", reg:"KA-01-AB-1234", from:"Bengaluru", to:"Mysuru", pickup:"Majestic Bus Stand", drop:"Mysuru City Bus Stand", departure:"06:00 AM", arrival:"08:30 AM", type:"A/C", price:350,
+    stops:[{station:"Bengaluru (Majestic)",arrival:"--",departure:"06:00 AM"},{station:"Ramanagara",arrival:"06:45 AM",departure:"06:50 AM"},{station:"Channapatna",arrival:"07:15 AM",departure:"07:20 AM"},{station:"Maddur",arrival:"07:45 AM",departure:"07:50 AM"},{station:"Mandya",arrival:"08:05 AM",departure:"08:10 AM"},{station:"Mysuru City",arrival:"08:30 AM",departure:"--"}]},
+  { id:"BUS002", name:"Deccan Cruiser", reg:"KA-02-CD-5678", from:"Bengaluru", to:"Mysuru", pickup:"Shivajinagar", drop:"Mysuru Railway Station", departure:"08:00 AM", arrival:"10:45 AM", type:"Non-A/C", price:180,
+    stops:[{station:"Bengaluru (Shivajinagar)",arrival:"--",departure:"08:00 AM"},{station:"Kengeri",arrival:"08:30 AM",departure:"08:35 AM"},{station:"Bidadi",arrival:"08:55 AM",departure:"09:00 AM"},{station:"Ramanagara",arrival:"09:20 AM",departure:"09:25 AM"},{station:"Maddur",arrival:"10:00 AM",departure:"10:05 AM"},{station:"Mysuru Railway Stn",arrival:"10:45 AM",departure:"--"}]},
+  { id:"BUS003", name:"Golden Chariot", reg:"KA-03-EF-9012", from:"Bengaluru", to:"Hubli", pickup:"Satellite Bus Stand", drop:"Hubli Central", departure:"09:30 PM", arrival:"05:00 AM", type:"A/C", price:750,
+    stops:[{station:"Bengaluru (Satellite)",arrival:"--",departure:"09:30 PM"},{station:"Tumkur",arrival:"10:45 PM",departure:"10:55 PM"},{station:"Sira",arrival:"11:45 PM",departure:"11:50 PM"},{station:"Davangere",arrival:"02:15 AM",departure:"02:30 AM"},{station:"Hubli Central",arrival:"05:00 AM",departure:"--"}]},
+  { id:"BUS004", name:"Mysuru Express", reg:"KA-04-GH-3456", from:"Mysuru", to:"Bengaluru", pickup:"Mysuru City Bus Stand", drop:"Majestic Bus Stand", departure:"05:00 AM", arrival:"08:00 AM", type:"Non-A/C", price:200,
+    stops:[{station:"Mysuru City",arrival:"--",departure:"05:00 AM"},{station:"Mandya",arrival:"05:45 AM",departure:"05:50 AM"},{station:"Maddur",arrival:"06:10 AM",departure:"06:15 AM"},{station:"Channapatna",arrival:"06:40 AM",departure:"06:45 AM"},{station:"Ramanagara",arrival:"07:10 AM",departure:"07:15 AM"},{station:"Bengaluru (Majestic)",arrival:"08:00 AM",departure:"--"}]},
+  { id:"BUS005", name:"Mumbai Rajdhani Express", reg:"MH-01-XA-2211", from:"Mumbai", to:"Pune", pickup:"Dadar Bus Depot", drop:"Shivajinagar Pune", departure:"07:00 AM", arrival:"10:30 AM", type:"A/C", price:520,
+    stops:[{station:"Mumbai (Dadar)",arrival:"--",departure:"07:00 AM"},{station:"Khopoli",arrival:"08:15 AM",departure:"08:20 AM"},{station:"Lonavala",arrival:"09:00 AM",departure:"09:10 AM"},{station:"Shivajinagar Pune",arrival:"10:30 AM",departure:"--"}]},
+  { id:"BUS006", name:"Deccan Queen Sleeper", reg:"MH-02-YB-3322", from:"Pune", to:"Mumbai", pickup:"Swargate Bus Stand", drop:"Dadar Bus Depot", departure:"09:00 PM", arrival:"01:00 AM", type:"A/C", price:680,
+    stops:[{station:"Swargate Pune",arrival:"--",departure:"09:00 PM"},{station:"Lonavala",arrival:"10:30 PM",departure:"10:40 PM"},{station:"Khopoli",arrival:"11:15 PM",departure:"11:20 PM"},{station:"Mumbai Dadar",arrival:"01:00 AM",departure:"--"}]},
+  { id:"BUS007", name:"Chennai Coromandel", reg:"TN-01-AA-4433", from:"Chennai", to:"Coimbatore", pickup:"CMBT Chennai", drop:"Gandhipuram Coimbatore", departure:"10:00 PM", arrival:"05:30 AM", type:"A/C", price:620,
+    stops:[{station:"Chennai CMBT",arrival:"--",departure:"10:00 PM"},{station:"Vellore",arrival:"11:30 PM",departure:"11:40 PM"},{station:"Salem",arrival:"02:00 AM",departure:"02:15 AM"},{station:"Erode",arrival:"03:30 AM",departure:"03:40 AM"},{station:"Coimbatore Gandhipuram",arrival:"05:30 AM",departure:"--"}]},
+  { id:"BUS008", name:"Nilgiri Express", reg:"TN-02-BB-5544", from:"Coimbatore", to:"Chennai", pickup:"Gandhipuram", drop:"CMBT Chennai", departure:"08:00 PM", arrival:"03:30 AM", type:"Non-A/C", price:350,
+    stops:[{station:"Coimbatore Gandhipuram",arrival:"--",departure:"08:00 PM"},{station:"Erode",arrival:"09:30 PM",departure:"09:40 PM"},{station:"Salem",arrival:"11:00 PM",departure:"11:15 PM"},{station:"Vellore",arrival:"01:30 AM",departure:"01:40 AM"},{station:"Chennai CMBT",arrival:"03:30 AM",departure:"--"}]},
+  { id:"BUS009", name:"Hyderabad Charminar", reg:"TS-01-CA-6655", from:"Hyderabad", to:"Bengaluru", pickup:"MGBS Hyderabad", drop:"Majestic Bengaluru", departure:"08:00 PM", arrival:"06:00 AM", type:"A/C", price:900,
+    stops:[{station:"MGBS Hyderabad",arrival:"--",departure:"08:00 PM"},{station:"Kurnool",arrival:"11:00 PM",departure:"11:15 PM"},{station:"Anantapur",arrival:"01:30 AM",departure:"01:45 AM"},{station:"Hindupur",arrival:"03:00 AM",departure:"03:10 AM"},{station:"Bengaluru Majestic",arrival:"06:00 AM",departure:"--"}]},
+  { id:"BUS010", name:"Delhi Volvo Express", reg:"DL-01-ZA-7766", from:"Delhi", to:"Jaipur", pickup:"Kashmere Gate ISBT", drop:"Sindhi Camp Jaipur", departure:"06:00 AM", arrival:"11:00 AM", type:"A/C", price:450,
+    stops:[{station:"Delhi Kashmere Gate",arrival:"--",departure:"06:00 AM"},{station:"Gurgaon",arrival:"07:00 AM",departure:"07:10 AM"},{station:"Behror",arrival:"09:00 AM",departure:"09:10 AM"},{station:"Jaipur Sindhi Camp",arrival:"11:00 AM",departure:"--"}]},
+  { id:"BUS011", name:"Rajasthan Royale", reg:"RJ-01-AB-8877", from:"Jaipur", to:"Delhi", pickup:"Sindhi Camp Jaipur", drop:"Kashmere Gate ISBT", departure:"08:00 PM", arrival:"01:30 AM", type:"A/C", price:490,
+    stops:[{station:"Jaipur Sindhi Camp",arrival:"--",departure:"08:00 PM"},{station:"Behror",arrival:"10:00 PM",departure:"10:10 PM"},{station:"Gurgaon",arrival:"12:15 AM",departure:"12:20 AM"},{station:"Delhi Kashmere Gate",arrival:"01:30 AM",departure:"--"}]},
+  { id:"BUS012", name:"Konkan Sampark", reg:"GJ-01-CA-9988", from:"Mumbai", to:"Goa", pickup:"Borivali Mumbai", drop:"Panaji Goa", departure:"09:00 PM", arrival:"07:00 AM", type:"A/C", price:980,
+    stops:[{station:"Mumbai Borivali",arrival:"--",departure:"09:00 PM"},{station:"Pune",arrival:"12:00 AM",departure:"12:30 AM"},{station:"Kolhapur",arrival:"03:30 AM",departure:"03:45 AM"},{station:"Panaji Goa",arrival:"07:00 AM",departure:"--"}]},
+  { id:"BUS013", name:"Mangalore Malabar", reg:"KA-19-DC-1122", from:"Bengaluru", to:"Mangaluru", pickup:"Shantinagar Bengaluru", drop:"KSRTC Stand Mangaluru", departure:"10:00 PM", arrival:"05:30 AM", type:"A/C", price:720,
+    stops:[{station:"Bengaluru Shantinagar",arrival:"--",departure:"10:00 PM"},{station:"Hassan",arrival:"01:00 AM",departure:"01:15 AM"},{station:"Sakleshpur",arrival:"02:30 AM",departure:"02:40 AM"},{station:"Mangaluru KSRTC",arrival:"05:30 AM",departure:"--"}]},
+  { id:"BUS014", name:"Kochi Express", reg:"KL-01-AA-2233", from:"Kochi", to:"Bengaluru", pickup:"Ernakulam Bus Stand", drop:"Majestic Bengaluru", departure:"07:00 PM", arrival:"05:00 AM", type:"A/C", price:850,
+    stops:[{station:"Ernakulam Kochi",arrival:"--",departure:"07:00 PM"},{station:"Thrissur",arrival:"08:30 PM",departure:"08:40 PM"},{station:"Palakkad",arrival:"10:00 PM",departure:"10:15 PM"},{station:"Coimbatore",arrival:"11:30 PM",departure:"11:45 PM"},{station:"Bengaluru Majestic",arrival:"05:00 AM",departure:"--"}]},
+  { id:"BUS015", name:"Visakha Vizag Star", reg:"AP-31-BA-3344", from:"Visakhapatnam", to:"Hyderabad", pickup:"RTC Complex Vizag", drop:"MGBS Hyderabad", departure:"06:00 PM", arrival:"06:00 AM", type:"A/C", price:1100,
+    stops:[{station:"RTC Complex Vizag",arrival:"--",departure:"06:00 PM"},{station:"Rajahmundry",arrival:"09:00 PM",departure:"09:20 PM"},{station:"Vijayawada",arrival:"11:30 PM",departure:"11:50 PM"},{station:"Nalgonda",arrival:"03:30 AM",departure:"03:45 AM"},{station:"MGBS Hyderabad",arrival:"06:00 AM",departure:"--"}]},
+];
+
+// DSA: Array seat maps (40 seats per bus)
+const SEAT_MAPS = {};
+MOCK_BUSES.forEach(b => { SEAT_MAPS[b.id] = Array(40).fill(null); });
+
+// Pre-book some seats for demo
+SEAT_MAPS["BUS001"][2] = "Arjun Sharma";
+SEAT_MAPS["BUS001"][7] = "Priya Nair";
+SEAT_MAPS["BUS001"][15] = "Rahul Mehta";
+SEAT_MAPS["BUS001"][23] = "Sneha Iyer";
+SEAT_MAPS["BUS002"][0] = "Kiran Rao";
+SEAT_MAPS["BUS002"][5] = "Deepa Shetty";
+SEAT_MAPS["BUS002"][11] = "Vijay Kumar";
+SEAT_MAPS["BUS005"][3] = "Ramesh Patel";
+SEAT_MAPS["BUS009"][8] = "Suresh Reddy";
+
+// DSA: Hash maps
+const BOOKINGS_MAP = {};
+const BOOKINGS_DB = {};
+
+// Seed demo booking
+BOOKINGS_MAP["TKTA1B2C3"] = { bus_id:"BUS001", seat_number:3 };
+BOOKINGS_MAP["Arjun Sharma"] = { bus_id:"BUS001", seat_number:3, ticket_id:"TKTA1B2C3" };
+BOOKINGS_DB["TKTA1B2C3"] = {
+  ticket_id:"TKTA1B2C3", passenger_name:"Arjun Sharma", email:"arjun@example.com",
+  contact:"9876543210", age:28, gender:"Male", payment_mode:"UPI",
+  bus_id:"BUS001", seat_number:3, booked_at:"2025-06-10 09:15 AM",
+  journey_date:"2025-06-12"
+};
+
+function genTicketId() {
+  return 'TKT' + Math.random().toString(36).substr(2,6).toUpperCase();
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+}
+
+// ============================================================
+// MOCK FETCH
+// ============================================================
+const _originalFetch = window.fetch;
+window.fetch = async function(url, opts) {
+  await new Promise(r => setTimeout(r, 280));
+
+  if (url.startsWith('/api/buses')) {
+    const params = new URL(url, location.href).searchParams;
+    const from = (params.get('from') || '').toLowerCase();
+    const to   = (params.get('to')   || '').toLowerCase();
+    const buses = MOCK_BUSES.filter(b =>
+      (!from || b.from.toLowerCase() === from) &&
+      (!to   || b.to.toLowerCase() === to)
+    );
+    return { json: async () => ({ buses }) };
+  }
+
+  const seatMatch = url.match(/\/api\/seats\/(\w+)/);
+  if (seatMatch) {
+    const busId = seatMatch[1];
+    const seatArr = SEAT_MAPS[busId] || Array(40).fill(null);
+    const seats = seatArr.map((v,i) => ({ seat:i+1, status:v?'booked':'available', passenger:v }));
+    return { json: async () => ({ bus_id: busId, seats }) };
+  }
+
+  if (url === '/api/book') {
+    const body = JSON.parse(opts.body);
+    const idx = body.seat_number - 1;
+    if (SEAT_MAPS[body.bus_id][idx]) {
+      return { json: async () => ({ error: 'Seat already booked' }) };
+    }
+    const tid = genTicketId();
+    SEAT_MAPS[body.bus_id][idx] = body.passenger_name;
+    BOOKINGS_MAP[tid] = { bus_id: body.bus_id, seat_number: body.seat_number };
+    BOOKINGS_MAP[body.passenger_name] = { bus_id: body.bus_id, seat_number: body.seat_number, ticket_id: tid };
+    const booking = { ...body, ticket_id: tid, booked_at: new Date().toLocaleString() };
+    BOOKINGS_DB[tid] = booking;
+    return { json: async () => ({ success: true, ticket_id: tid, booking }) };
+  }
+
+  if (url === '/api/journeys') {
+    const journeys = Object.values(BOOKINGS_DB).map(b => ({
+      ...b, bus: MOCK_BUSES.find(bus => bus.id === b.bus_id)
+    })).filter(j => j.bus);
+    return { json: async () => ({ journeys }) };
+  }
+
+  if (url === '/api/cancel') {
+    const body = JSON.parse(opts.body);
+    const lookup = BOOKINGS_MAP[body.ticket_id];
+    if (!lookup) return { json: async () => ({ error: 'Ticket not found' }) };
+    const seatIdx = lookup.seat_number - 1;
+    const passengerName = SEAT_MAPS[lookup.bus_id][seatIdx];
+    SEAT_MAPS[lookup.bus_id][seatIdx] = null;
+    delete BOOKINGS_MAP[body.ticket_id];
+    if (passengerName) delete BOOKINGS_MAP[passengerName];
+    const cancelled = BOOKINGS_DB[body.ticket_id];
+    delete BOOKINGS_DB[body.ticket_id];
+    return { json: async () => ({ success: true, message: `Ticket ${body.ticket_id} cancelled. Seat ${lookup.seat_number} is now available.`, cancelled }) };
+  }
+
+  if (url === '/api/feedback') {
+    return { json: async () => ({ success: true }) };
+  }
+
+  return _originalFetch(url, opts);
+};
+
+// ============================================================
+// APP STATE
+// ============================================================
+let currentView = 'home';
+let selectedBusId = null;
+let selectedSeatNum = null;
+let selectedJourneyDate = '';
+let starRating = 0;
+
+// Set today as default date
+document.getElementById('search-date').valueAsDate = new Date();
+
+// ============================================================
+// VIEW ROUTER
+// ============================================================
+function navigateTo(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById('view-' + view);
+  if (el) el.classList.add('active');
+  const nav = document.querySelector(`.nav-item[data-view="${view}"]`);
+  if (nav) nav.classList.add('active');
+  currentView = view;
+  if (view === 'journey') loadJourneys();
+  if (view === 'availability') clearBusSearch();
+}
+
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => navigateTo(item.dataset.view));
+});
+
+document.querySelectorAll('.home-card').forEach(card => {
+  card.addEventListener('click', () => navigateTo(card.dataset.goto));
+});
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  const icon = document.getElementById('toast-icon');
+  const msgEl = document.getElementById('toast-msg');
+  icon.className = 'toast-icon ' + type;
+  if (type === 'success') {
+    icon.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+  } else if (type === 'error') {
+    icon.innerHTML = '<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+  } else {
+    icon.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+  }
+  msgEl.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ============================================================
+// BUS SEARCH
+// ============================================================
+function clearBusSearch() {
+  document.getElementById('bus-results-wrap').innerHTML = '';
+  document.getElementById('seat-section').classList.remove('visible');
+}
+
+document.getElementById('btn-search-bus').addEventListener('click', searchBuses);
+
+async function searchBuses() {
+  const from = document.getElementById('search-from').value.trim();
+  const to   = document.getElementById('search-to').value.trim();
+  selectedJourneyDate = document.getElementById('search-date').value;
+
+  const btn = document.getElementById('btn-search-bus');
+  btn.innerHTML = '<span class="spinner"></span>';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch(`/api/buses?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`);
+    const data = await res.json();
+    renderBusResults(data.buses, selectedJourneyDate);
+  } catch(e) {
+    showToast('Could not fetch buses.', 'error');
+  }
+
+  btn.innerHTML = 'Search Buses';
+  btn.disabled = false;
+}
+
+function renderBusResults(buses, journeyDate) {
+  const wrap = document.getElementById('bus-results-wrap');
+  if (!buses || buses.length === 0) {
+    wrap.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div class="empty-title">No buses found</div>
+        <div class="empty-desc">Try adjusting your search or leave fields blank to see all routes.</div>
+      </div>`;
+    return;
+  }
+
+  const dateLabel = journeyDate ? formatDate(journeyDate) : 'Any Date';
+
+  wrap.innerHTML = buses.map(bus => `
+    <div class="bus-card" data-bus-id="${bus.id}">
+      <span class="bus-badge ${bus.type === 'A/C' ? 'badge-ac' : 'badge-nonac'}">${bus.type}</span>
+      <div class="bus-info">
+        <div class="bus-name">${bus.name}</div>
+        <div class="bus-meta">${bus.pickup} &rarr; ${bus.drop}</div>
+        <div class="bus-meta" style="margin-top:2px;">${bus.reg}</div>
+      </div>
+      <div class="bus-route">
+        <div class="route-cities">
+          <span>${bus.from}</span>
+          <div class="route-line"></div>
+          <span>${bus.to}</span>
+        </div>
+        <div class="route-timings">
+          <span>${bus.departure}</span>
+          <span>&mdash;</span>
+          <span>${bus.arrival}</span>
+        </div>
+      </div>
+      <div class="bus-date-tag">${dateLabel}</div>
+      <div class="bus-price">
+        <div class="price-value">&#8377;${bus.price}</div>
+        <div class="price-label">per seat</div>
+      </div>
+      <button class="btn-select" onclick="selectBus('${bus.id}','${bus.name}')">View Seats</button>
+    </div>
+  `).join('');
+}
+
+async function selectBus(busId, busName) {
+  selectedBusId = busId;
+  try {
+    const res = await fetch(`/api/seats/${busId}`);
+    const data = await res.json();
+    renderSeatMap(data.seats, busName);
+  } catch(e) {
+    showToast('Could not load seat map.', 'error');
+  }
+}
+
+function renderSeatMap(seats, busName) {
+  document.getElementById('seat-bus-name').textContent = `Select a Seat — ${busName}`;
+  const section = document.getElementById('seat-section');
+  section.classList.add('visible');
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const grid = document.getElementById('seat-grid');
+  grid.innerHTML = '';
+
+  seats.forEach((s, idx) => {
+    const colPos = (idx % 4);
+    if (colPos === 2) {
+      const aisle = document.createElement('div');
+      aisle.className = 'seat-aisle';
+      grid.appendChild(aisle);
+    }
+    const btn = document.createElement('button');
+    btn.className = `seat-btn ${s.status}`;
+    btn.textContent = s.seat;
+    btn.title = s.status === 'booked' ? `Booked by: ${s.passenger}` : `Seat ${s.seat} — Available`;
+    if (s.status === 'available') {
+      btn.addEventListener('click', () => openBookingModal(s.seat));
+    }
+    grid.appendChild(btn);
+  });
+}
+
+// ============================================================
+// BOOKING MODAL
+// ============================================================
+function openBookingModal(seatNum) {
+  selectedSeatNum = seatNum;
+  document.getElementById('modal-seat-num').textContent = seatNum;
+  const dateDisplay = selectedJourneyDate ? formatDate(selectedJourneyDate) : 'Date not selected';
+  document.getElementById('modal-journey-date-display').textContent = dateDisplay;
+
+  ['book-name','book-email','book-contact','book-age'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('book-gender').value = '';
+  document.getElementById('book-payment').value = '';
+  document.getElementById('booking-modal').classList.add('open');
+}
+
+document.getElementById('modal-close-btn').addEventListener('click', () => {
+  document.getElementById('booking-modal').classList.remove('open');
+});
+
+document.getElementById('booking-modal').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) e.currentTarget.classList.remove('open');
+});
+
+document.getElementById('btn-confirm-booking').addEventListener('click', confirmBooking);
+
+async function confirmBooking() {
+  const name    = document.getElementById('book-name').value.trim();
+  const email   = document.getElementById('book-email').value.trim();
+  const contact = document.getElementById('book-contact').value.trim();
+  const age     = document.getElementById('book-age').value.trim();
+  const gender  = document.getElementById('book-gender').value;
+  const payment = document.getElementById('book-payment').value;
+
+  if (!name || !email || !contact || !age || !gender || !payment) {
+    showToast('Please fill in all fields.', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('btn-confirm-booking');
+  btn.innerHTML = '<span class="spinner"></span> Booking...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/book', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        bus_id: selectedBusId,
+        seat_number: selectedSeatNum,
+        passenger_name: name,
+        email, contact, age: parseInt(age), gender,
+        payment_mode: payment,
+        journey_date: selectedJourneyDate
+      })
+    });
+    const data = await res.json();
+    if (data.success) {
+      document.getElementById('booking-modal').classList.remove('open');
+      showToast(`Booked! Ticket: ${data.ticket_id}`, 'success');
+      selectBus(selectedBusId, document.getElementById('seat-bus-name').textContent.split('— ')[1] || '');
+    } else {
+      showToast(data.error || 'Booking failed.', 'error');
+    }
+  } catch(e) {
+    showToast('Server error.', 'error');
+  }
+
+  btn.innerHTML = 'Confirm Booking &rsaquo;';
+  btn.disabled = false;
+}
+
+// ============================================================
+// JOURNEY CARDS
+// ============================================================
+async function loadJourneys() {
+  const wrap = document.getElementById('journey-cards-wrap');
+  wrap.innerHTML = '<div class="empty-state"><span class="spinner"></span></div>';
+  try {
+    const res = await fetch('/api/journeys');
+    const data = await res.json();
+    renderJourneys(data.journeys);
+  } catch(e) {
+    wrap.innerHTML = `<div class="empty-state">
+      <div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <div class="empty-title">Could not load journeys</div></div>`;
+  }
+}
+
+function renderJourneys(journeys) {
+  const wrap = document.getElementById('journey-cards-wrap');
+  if (!journeys || journeys.length === 0) {
+    wrap.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M2 9h20M2 15h20M9 9v12M15 9v12M3 3h18a1 1 0 011 1v16a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1z"/></svg></div>
+        <div class="empty-title">No active bookings</div>
+        <div class="empty-desc">Your confirmed tickets will appear here.</div>
+      </div>`;
+    return;
+  }
+
+  wrap.innerHTML = journeys.map(j => {
+    const bus = j.bus;
+    const stopsHTML = (bus.stops || []).map(s => `
+      <div class="stop-row">
+        <div class="stop-dot"></div>
+        <div class="stop-name">${s.station}</div>
+        <div class="stop-time">${s.arrival !== '--' ? s.arrival : ''} ${s.departure !== '--' ? s.departure : ''}</div>
+      </div>`).join('');
+
+    const dateDisplay = j.journey_date ? formatDate(j.journey_date) : '—';
+
+    return `
+    <div class="journey-card">
+      <div class="journey-card-header">
+        <div class="ticket-id">${j.ticket_id}</div>
+        <div class="journey-header-right">
+          <div class="journey-date-tag">${dateDisplay}</div>
+          <div class="journey-badge">Active</div>
+        </div>
+      </div>
+      <div class="journey-card-body">
+        <div class="journey-route">
+          <div class="city-block">
+            <div class="city-name">${bus.from}</div>
+            <div class="city-time">${bus.departure}</div>
+          </div>
+          <div class="journey-line">
+            <div class="journey-line-bar"></div>
+            <div class="journey-duration">${bus.type}</div>
+          </div>
+          <div class="city-block" style="text-align:right;">
+            <div class="city-name">${bus.to}</div>
+            <div class="city-time">${bus.arrival}</div>
+          </div>
+        </div>
+        <div class="journey-details">
+          <div class="detail-item">
+            <span class="detail-label">Passenger</span>
+            <span class="detail-value">${j.passenger_name}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Seat</span>
+            <span class="detail-value">#${j.seat_number}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Journey Date</span>
+            <span class="detail-value text-accent">${dateDisplay}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Payment</span>
+            <span class="detail-value">${j.payment_mode}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Contact</span>
+            <span class="detail-value">${j.contact}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Pickup</span>
+            <span class="detail-value">${bus.pickup}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Bus Reg</span>
+            <span class="detail-value">${bus.reg}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Booked At</span>
+            <span class="detail-value">${j.booked_at}</span>
+          </div>
+        </div>
+        <div class="stops-accordion">
+          <div class="stops-toggle" onclick="toggleStops(this)">
+            Route Map &amp; Stops <span>&#9662;</span>
+          </div>
+          <div class="stops-body">${stopsHTML}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleStops(el) {
+  const body = el.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+// ============================================================
+// CANCELLATION
+// ============================================================
+document.getElementById('cancel-reason').addEventListener('change', function() {
+  document.getElementById('cancel-other-wrap').classList.toggle('hidden', this.value !== 'Others');
+});
+
+document.getElementById('btn-cancel-ticket').addEventListener('click', cancelTicket);
+
+async function cancelTicket() {
+  const ticketId = document.getElementById('cancel-ticket').value.trim();
+  const reason   = document.getElementById('cancel-reason').value;
+  const other    = document.getElementById('cancel-other-text').value.trim();
+
+  if (!ticketId || !reason) {
+    showToast('Please enter a ticket number and reason.', 'error');
+    return;
+  }
+
+  const finalReason = reason === 'Others' ? other || 'Others' : reason;
+
+  const btn = document.getElementById('btn-cancel-ticket');
+  btn.innerHTML = '<span class="spinner"></span> Processing...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/cancel', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ticket_id: ticketId, reason: finalReason })
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      document.getElementById('cancel-result-msg').textContent = data.message;
+      document.getElementById('cancel-result').classList.add('visible');
+      document.getElementById('cancel-ticket').value = '';
+      document.getElementById('cancel-route').value = '';
+      document.getElementById('cancel-reason').value = '';
+      document.getElementById('cancel-other-wrap').classList.add('hidden');
+      showToast('Ticket cancelled. Seat is now available.', 'success');
+    } else {
+      showToast(data.error || 'Cancellation failed.', 'error');
+    }
+  } catch(e) {
+    showToast('Server error.', 'error');
+  }
+
+  btn.innerHTML = 'Cancel Ticket';
+  btn.disabled = false;
+}
+
+// ============================================================
+// FAQ
+// ============================================================
+const FAQ_DATA = [
+  { q:"Do I need to create an account to book a bus ticket?", a:"No, you can quickly check out as a Guest User by just providing your email ID and mobile number. However, creating a registered account allows you to save passenger details, track your history, and process refunds much faster." },
+  { q:"What payment options do you support?", a:"We accept all major Credit/Debit cards (Visa, MasterCard, RuPay), Internet Banking, popular digital wallets, and UPI payments." },
+  { q:"My money was deducted, but I didn't get a confirmation or PNR number. What should I do?", a:"This usually happens due to a temporary network timeout between the bank gateway and our server. Don't panic—the deducted amount will be auto-credited back to your original source of payment within 5 to 7 working days." },
+  { q:"How do I cancel my booking and what are the charges?", a:"You can cancel your ticket directly via the \"Cancel Booking\" tab on our platform up to 2 hours before the scheduled departure time. The cancellation fees depend strictly on how early you cancel." },
+  { q:"Is it mandatory to carry a physical printout of my e-Ticket?", a:"Generally, no. For most operators, an mTicket (the confirmation SMS sent to your phone) or the PDF copy on your mobile/laptop is perfectly valid. However, you must carry a valid government-issued photo ID matching the name on the ticket." },
+  { q:"I didn't receive my ticket via SMS/Email. How can I retrieve it?", a:"You can head to the \"Manage Bookings\" section on our homepage, enter your mobile number/email ID, and select \"Resend Ticket\". Alternatively, you can reach out to our 24/7 customer care helpline." },
+  { q:"Can I book a ticket for someone else using my account or card?", a:"Absolutely. The owner of the payment card does not need to be traveling. Just make sure you enter the correct legal names of the passengers who will actually be on the bus, as they will need to show ID." }
+];
+
+function buildFAQ() {
+  const list = document.getElementById('faq-list');
+  list.innerHTML = FAQ_DATA.map((item, i) => `
+    <div class="accordion-item" id="faq-${i}">
+      <div class="accordion-trigger" onclick="toggleFAQ(${i})">
+        <div class="accordion-q">${item.q}</div>
+        <span class="accordion-chevron">&#9662;</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-a">${item.a}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleFAQ(idx) {
+  const item = document.getElementById('faq-' + idx);
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ============================================================
+// FEEDBACK
+// ============================================================
+document.querySelectorAll('.star-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    starRating = parseInt(btn.dataset.val);
+    document.querySelectorAll('.star-btn').forEach((b, i) => {
+      b.classList.toggle('active', i < starRating);
+    });
+  });
+});
+
+document.getElementById('btn-submit-feedback').addEventListener('click', async () => {
+  const q1 = document.querySelector('input[name="q1"]:checked')?.value;
+  const q2 = document.querySelector('input[name="q2"]:checked')?.value;
+  const q3 = document.querySelector('input[name="q3"]:checked')?.value;
+  const text = document.getElementById('feedback-text').value.trim();
+
+  if (!q1 || !q2 || !q3 || !starRating) {
+    showToast('Please answer all questions before submitting.', 'error');
+    return;
+  }
+
+  try {
+    await fetch('/api/feedback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ q1, q2, q3, rating: starRating, comments: text })
+    });
+    document.getElementById('feedback-success').classList.add('visible');
+    document.getElementById('feedback-form').style.opacity = '0.4';
+    document.getElementById('feedback-form').style.pointerEvents = 'none';
+    showToast('Feedback submitted! Thank you.', 'success');
+  } catch(e) {
+    showToast('Could not submit. Check server.', 'error');
+  }
+});
+
+// ============================================================
+// INIT
+// ============================================================
+buildFAQ();
+</script>
+</body>
+</html>
